@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Seat at Home · Tunis / Berlin</title>
+<style>
+:root{color-scheme:dark;--ink:#f6f1e7;--accent:#f0d6a6;--glass:#12181ae6}
+*{box-sizing:border-box}
+body{margin:0;background:#10161a;color:var(--ink);font:15px/1.45 system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+header{position:fixed;inset:0 0 auto;padding:clamp(14px,3vw,34px);pointer-events:none;background:linear-gradient(#0a1014a0,transparent)}
+header p{margin:0;color:var(--accent);letter-spacing:.14em;font-size:.72rem;text-transform:uppercase}
+h1,h2{font:400 clamp(26px,4vw,46px)/1.05 Georgia,serif;margin:4px 0}
+h2{font-size:clamp(24px,3.4vw,36px)}
+#status{position:fixed;right:clamp(14px,3vw,34px);top:clamp(16px,3vw,36px);font-size:.82rem;background:var(--glass);padding:8px 14px;border:1px solid #ffffff30;border-radius:30px;max-width:46vw;transition:opacity .6s}
+.dock{position:fixed;inset:auto 0 0;padding:12px clamp(12px,3vw,34px) 16px;background:linear-gradient(transparent,#0c1215 45%);display:grid;gap:8px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;color:inherit;background:#1b2428e8;border:1px solid #ffffff44;border-radius:6px;padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);color:#231d12;border-color:var(--accent)}
+#invite{position:fixed;z-index:2;bottom:6.2rem;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;padding:12px 14px;background:var(--glass);border:1px solid #8fe8ff80;border-radius:12px;text-align:center}
+#invite p{margin:0 0 8px}#invite button{margin:2px}#invite[hidden]{display:none}
+#hint{font-size:.78rem;color:#dedacb}
+dialog{width:min(610px,92vw);border:1px solid #a8a294;background:#141b1d;color:var(--ink);border-radius:12px;padding:24px;max-height:87vh}
+dialog::backdrop{background:#0a1012b5}dialog p{color:#ddd8c9}dialog a{color:var(--accent)}
+.close{float:right}
+#xr-info{font-size:.8rem;color:#b9b6a7}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#10161a;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;z-index:5;transition:opacity .8s}
+</style>
+</head>
+<body>
+<canvas aria-label="Playable 3D homes in Tunis and Berlin"></canvas>
+<div id="loading">Loading A Seat at Home…</div>
+<header><p id="location">Tunis, Tunisia · 2050</p><h1>A Seat at Home</h1></header>
+<div id="status" role="status"></div>
+<section id="invite" aria-label="Invite Lina" hidden>
+  <p id="invite-question">Ask Lina to join?</p>
+  <button id="invite-yes" type="button">Invite Lina now</button>
+  <button id="invite-wait" type="button">Give her a moment</button>
+</section>
+<div class="dock">
+  <div class="controls" aria-label="Switch perspective">
+    <button id="tunis" aria-pressed="true">Family view · Tunis</button>
+    <button id="berlin" aria-pressed="false">Lina’s view · Berlin</button>
+    <button id="vr" hidden>Enter VR</button>
+  </div>
+  <div id="hint">ZQSD / WASD walk · drag to look · E sit / stand · V switch homes · I exhibit info</div>
+</div>
+<dialog id="guide"><button class="close" aria-label="Close">✕</button><h2>Two homes, one meal</h2>
+<p>Lina has moved from Tunis to Berlin. She misses sitting with her family on Sundays. Tunisia’s 2020–2021 migration survey estimated that about 566,000 people aged 15 or older had emigrated from Tunisia and lived abroad at the time of the survey. <a href="https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport%20de%20l%27enqu%C3%AAte%20nationale%20sur%20la%20migration%20internationale%20Tunisia-HIMS.pdf#page=28" target="_blank" rel="noopener">INS · Tunisia-HIMS</a></p>
+<p>In this 2050 concept, depth cameras capture each side of the conversation and send it live. A display recreates remote guests at their seats. This could let families share routines across borders. It would require consent to capture people in their homes, expensive equipment and a fast connection.</p>
+<p id="xr-info">VR: walk physically or push the thumbstick forward and release to teleport · trigger = sit / stand · grip = switch homes.</p></dialog>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
